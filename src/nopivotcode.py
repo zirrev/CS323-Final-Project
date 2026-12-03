@@ -1,6 +1,7 @@
 import numpy as num
 
 class nopivoterror(ArithmeticError):
+    pass
 def no_pivot(A, b, dtype=n.float64):
     A = num.array(A, dtype=dtype)  
     b = num.array(b, dtype=dtype)
