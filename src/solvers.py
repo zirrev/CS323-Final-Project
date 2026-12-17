@@ -26,7 +26,7 @@ def no_pivot(A, b, dtype=np.float64):
         x[r] = (b[r] - A[r, r + 1:] @ x[r + 1:]) / A[r, r]
     return x, float(gmax / amax0)
 
-def solve_partial(A, b, dtype=np.float64):
+def partial_pivot(A, b, dtype=np.float64):
     A = np.array(A, dtype=dtype)
     b = np.array(b, dtype=dtype)
     n = len(b)
