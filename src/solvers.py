@@ -34,7 +34,7 @@ def partial_pivot(A, b, dtype=np.float64):
     gmax = amax0
     for p in range(n - 1):
         e = p + int(np.argmax(np.abs(A[p:, p])))
-        if e != p
+        if e != p:
             A[[p, e], :] = A[[e, p], :]
             b[[p, e]] = b[[e, p]]
         if A[p, p] == 0:
@@ -63,11 +63,11 @@ def complete_pivot(A, b, dtype=np.float64):
         e, m = np.unravel_index(int(np.argmax(sub)), sub.shape)
         e += p
         m += p
-        if e != p
+        if e != p:
             A[[p, e], :] = A[[e, p], :]
             b[[p, e]] = b[[e, p]]
-        if m != p
-            A[: [p, m]] = A[: [m, p]]
+        if m != p:
+            A[:, [p, m]] = A[:, [m, p]]
             col[[p, m]] = col[[m, p]]
         if A[p, p] == 0:
             raise NoPivotError(f"zero pivot at step {p}")
@@ -83,5 +83,4 @@ def complete_pivot(A, b, dtype=np.float64):
         x[r] = (b[r] - A[r, r + 1:] @ x[r + 1:]) / A[r, r]
     y = np.zeros(n, dtype=dtype)
     y[col] = x
-    return x, float(gmax / amax0)
-        
+    return y, float(gmax / amax0)
