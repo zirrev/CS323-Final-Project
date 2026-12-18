@@ -1,2 +1,3 @@
 matrix,solver,dtype,status,count
 tiny-pivot,none,float32,NoPivotError,19
+tiny-sweep,none,float32,NoPivotError,65
